@@ -1,0 +1,288 @@
+/* styles.css - Complete Styling for Software Engineering Q&A Website */
+
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Main Container */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Header Section */
+.header-section {
+    background: #4a90e2;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.header-section h1 {
+    margin-bottom: 10px;
+    font-size: 2.2em;
+}
+
+.header-section p {
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+/* Search Bar */
+.search-bar {
+    width: 100%;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background: white;
+}
+
+.search-bar:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 10px rgba(74, 144, 226, 0.3);
+}
+
+/* Questions List */
+.questions-list {
+    padding: 0;
+    list-style: none;
+}
+
+.question-item {
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.question-item.hidden {
+    display: none;
+}
+
+/* Question Header (Accordion) */
+.question-header {
+    background: #f8f9fa;
+    color: #333;
+    padding: 18px 20px;
+    cursor: pointer;
+    font-size: 1.3em;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+    user-select: none;
+}
+
+.question-header:hover {
+    background: #e3f2fd;
+}
+
+.question-header.expanded {
+    background: #d1ecf1;
+}
+
+.question-header .toggle-icon {
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+    color: #4a90e2;
+}
+
+.question-header.expanded .toggle-icon {
+    transform: rotate(45deg);
+}
+
+/* Answer Section (Accordion Content) */
+.answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    background: #f8f9fa;
+}
+
+.answer.expanded {
+    max-height: 3000px; /* Sufficient for all content; adjust if needed */
+    padding: 20px;
+}
+
+/* Answer Content */
+.answer-content h2 {
+    color: #4a90e2;
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.answer-content h3 {
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.answer-content p {
+    margin-bottom: 15px;
+}
+
+/* Stages and Phases Lists */
+.stages, .phases {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.stages li, .phases li {
+    background: white;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #4a90e2;
+    transition: box-shadow 0.3s;
+}
+
+.stages li:hover, .phases li:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Diagram Section */
+.diagram {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #e3f2fd;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #4a90e2;
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 10px;
+    background: white;
+}
+
+/* Merits, Demerits, Advantages, Disadvantages */
+.merits, .demerits, .advantages, .disadvantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.merits ul, .demerits ul, .advantages ul, .disadvantages ul {
+    padding: 15px;
+    border-radius: 8px;
+    list-style: disc inside;
+    margin: 0;
+}
+
+.merits ul, .advantages ul {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+    color: #155724;
+}
+
+.demerits ul, .disadvantages ul {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+    color: #721c24;
+}
+
+/* Attributes Grid (for Q3) */
+.attributes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.attribute-card {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #4a90e2;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.attribute-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
+}
+
+.attribute-card h3 {
+    color: #4a90e2;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* Emojis */
+.emoji {
+    font-size: 1.5em;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .header-section h1 {
+        font-size: 1.8em;
+    }
+
+    .question-header {
+        font-size: 1.1em;
+        padding: 15px;
+    }
+
+    .answer.expanded {
+        padding: 15px;
+    }
+
+    .merits, .demerits, .advantages, .disadvantages, .attributes {
+        grid-template-columns: 1fr;
+    }
+
+    .diagram svg {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .question-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .toggle-icon {
+        align-self: flex-end;
+    }
+}
